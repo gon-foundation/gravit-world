@@ -75,7 +75,7 @@ def footer(root, lang):
     <nav class="footer-links" aria-label="Legal">{links}</nav>
     <p class="footer-copy">{C.COMMON["copyright"][lang]}</p>
     {social}
-    <div class="footer-origin"><span>{C.COMMON["from"][lang]}</span><span class="flag-ch" aria-label="Schweiz"></span><span>{C.COMMON["to_world"][lang]}</span></div>
+    <div class="footer-origin"><span>{C.COMMON["from"][lang]}</span><span class="flag-emoji" role="img" aria-label="Schweiz">🇨🇭</span><span>{C.COMMON["to_world"][lang]}</span></div>
   </footer>"""
 
 
