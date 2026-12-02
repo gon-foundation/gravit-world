@@ -982,7 +982,45 @@ _principle = {l: (f'<p>{HOME["intro"][l]}</p>\n<section class="principle"><h2>{P
                   f'<p>{PRINCIPLE[l]["method"]}</p><p class="principle-truth">{PRINCIPLE[l]["verify"]}</p>'
                   f'<p class="note">{PRINCIPLE[l]["amodei"]}</p><p>{PRINCIPLE[l]["purpose"]}</p></section>\n')
               for l in LANGS}
-PAGES["foundation"]["body"] = {l: _principle[l] + PAGES["foundation"]["body"][l] for l in LANGS}
+# ── The network in brief (moved from gravitopennetwork.org/foundation/ on 2 Dec 2026; that page now redirects here) ──
+NETWORK_TEXT = {
+    "en": ("About the network",
+           "Gravit Open Network is a distributed infrastructure for epistemic execution and verifiable knowledge. "
+           "It introduces Epistemic Execution Systems (EES) as a standard that preserves origin, reasoning, and conditions "
+           "of every AI-generated output as an immutable structure, forming the Gravit Triad infrastructure built upon it.",
+           "Verification is a system primitive, and truth is treated as a continuously maintained state rather than a declared "
+           "outcome. Independent validators operate as epistemic agents within a multi-agent verification system that transforms "
+           "probabilistic outputs into stable epistemic states.",
+           "Mainnet: 12 December 2026, see"),
+    "de": ("Über das Netzwerk",
+           "Gravit Open Network ist eine verteilte Infrastruktur für epistemische Ausführung und überprüfbares Wissen. "
+           "Es führt Epistemic Execution Systems (EES) als Standard ein, der Ursprung, Begründung und Bedingungen jedes "
+           "KI-erzeugten Ergebnisses als unveränderliche Struktur bewahrt und die darauf aufbauende Infrastruktur der Gravit-Triade bildet.",
+           "Verifikation ist ein Grundbaustein des Systems, und Wahrheit gilt als fortlaufend gepflegter Zustand statt als erklärtes "
+           "Ergebnis. Unabhängige Validatoren wirken als epistemische Agenten in einem Multi-Agenten-Verifikationssystem, das "
+           "wahrscheinlichkeitsbasierte Ergebnisse in stabile epistemische Zustände überführt.",
+           "Mainnet: 12. Dezember 2026, siehe"),
+    "fr": ("À propos du réseau",
+           "Gravit Open Network est une infrastructure distribuée pour l’exécution épistémique et la connaissance vérifiable. "
+           "Il introduit les Epistemic Execution Systems (EES), un standard qui préserve l’origine, le raisonnement et les conditions "
+           "de chaque résultat produit par l’IA sous une forme immuable, et qui fonde l’infrastructure de la triade Gravit.",
+           "La vérification est une brique de base du système, et la vérité est traitée comme un état entretenu en permanence plutôt "
+           "que comme un résultat proclamé. Des validateurs indépendants agissent comme agents épistémiques dans un système de "
+           "vérification multi-agents qui transforme des résultats probabilistes en états épistémiques stables.",
+           "Mainnet : 12 décembre 2026, voir"),
+    "it": ("Sulla rete",
+           "Gravit Open Network è un’infrastruttura distribuita per l’esecuzione epistemica e la conoscenza verificabile. "
+           "Introduce gli Epistemic Execution Systems (EES), uno standard che conserva origine, ragionamento e condizioni di ogni "
+           "risultato prodotto dall’IA come struttura immutabile, e su cui si fonda l’infrastruttura della triade Gravit.",
+           "La verifica è un elemento fondamentale del sistema, e la verità è trattata come uno stato mantenuto continuamente invece "
+           "che come un risultato dichiarato. Validatori indipendenti operano come agenti epistemici in un sistema di verifica "
+           "multi-agente che trasforma risultati probabilistici in stati epistemici stabili.",
+           "Mainnet: 12 dicembre 2026, vedi"),
+}
+_network = {l: (f'<h2>{NETWORK_TEXT[l][0]}</h2>\n<p>{NETWORK_TEXT[l][1]}</p>\n<p>{NETWORK_TEXT[l][2]}</p>\n'
+                f'<p>{NETWORK_TEXT[l][3]} <a href="https://gravitopennetwork.org/mainnet/">gravitopennetwork.org/mainnet</a>.</p>\n')
+            for l in LANGS}
+PAGES["foundation"]["body"] = {l: _principle[l] + _network[l] + PAGES["foundation"]["body"][l] for l in LANGS}
 # ── Foundation news: OVAIC and Agora (added 27 Nov 2026, facts from ovaic.org and agoranet.work) ──
 NEWS += [
     ("2026-10-19",
