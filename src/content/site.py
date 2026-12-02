@@ -668,7 +668,7 @@ PAGES["transparency"] = {
 <p>Alles, was wir veröffentlichen und ändern, wird öffentlich festgehalten, wie Code: <a href="https://github.com/gon-foundation">github.com/gon-foundation</a>.</p>
 <ul>
 <li>Jede Änderung kommt als Pull Request, mit Begründung, und bleibt sichtbar, ob sie angenommen wird oder nicht.</li>
-<li>Nichts wird umgeschrieben. Fehler werden korrigiert, indem eine Korrektur hinzugefügt wird (<a href="https://github.com/gon-foundation/gravitnet/blob/main/specs/history-keeper.md">History Keeper</a>).</li>
+<li>Nichts wird umgeschrieben. Fehler werden korrigiert, indem eine Korrektur hinzugefügt wird (<a href="https://github.com/gon-foundation/history-keeper">History Keeper</a>).</li>
 <li>Kandidaten für künftige Protokolle und Infrastrukturen werden auf demselben Weg vorgeschlagen, mit Testfällen.</li>
 </ul>
 <p>Das Ziel reicht zurück ins Jahr 2015 und zu Decipial, einer Sammlung dezentraler Prinzipien. Methoden und Technologien haben sich verändert, das Ziel nicht: Information und geschützte Information für jeden Menschen zugänglich zu machen und sie zu hüten. „Die Würde des Menschen ist unantastbar.“ (Grundgesetz, Artikel 1).</p>
@@ -691,7 +691,7 @@ PAGES["transparency"] = {
 <p>Tout ce que nous publions et modifions est consigné publiquement, comme du code : <a href="https://github.com/gon-foundation">github.com/gon-foundation</a>.</p>
 <ul>
 <li>Chaque modification arrive par une pull request, avec sa raison, et reste visible, qu'elle soit acceptée ou non.</li>
-<li>Rien n'est réécrit. Les erreurs sont corrigées en ajoutant une correction (<a href="https://github.com/gon-foundation/gravitnet/blob/main/specs/history-keeper.md">History Keeper</a>).</li>
+<li>Rien n'est réécrit. Les erreurs sont corrigées en ajoutant une correction (<a href="https://github.com/gon-foundation/history-keeper">History Keeper</a>).</li>
 <li>Les candidats aux futurs protocoles et infrastructures sont proposés de la même manière, avec des cas de test.</li>
 </ul>
 <p>Le but remonte à 2015 et à Decipial, un ensemble de principes décentralisés. Les méthodes et les technologies ont changé, le but non : rendre l'information, y compris l'information protégée, accessible à chaque personne et la garder. « La dignité de l'être humain est intangible. » (Loi fondamentale allemande, article 1).</p>
@@ -714,7 +714,7 @@ PAGES["transparency"] = {
 <p>Tutto ciò che pubblichiamo e modifichiamo è registrato pubblicamente, come il codice: <a href="https://github.com/gon-foundation">github.com/gon-foundation</a>.</p>
 <ul>
 <li>Ogni modifica arriva come pull request, con il suo motivo, e resta visibile, che sia accolta o no.</li>
-<li>Nulla viene riscritto. Gli errori si correggono aggiungendo una correzione (<a href="https://github.com/gon-foundation/gravitnet/blob/main/specs/history-keeper.md">History Keeper</a>).</li>
+<li>Nulla viene riscritto. Gli errori si correggono aggiungendo una correzione (<a href="https://github.com/gon-foundation/history-keeper">History Keeper</a>).</li>
 <li>I candidati per futuri protocolli e infrastrutture sono proposti allo stesso modo, con casi di test.</li>
 </ul>
 <p>Lo scopo risale al 2015 e a Decipial, un insieme di principi decentralizzati. Metodi e tecnologie sono cambiati, lo scopo no: rendere l'informazione, anche quella protetta, accessibile a ogni persona e custodirla. «La dignità dell'uomo è intangibile.» (Legge fondamentale tedesca, articolo 1).</p>
@@ -737,7 +737,7 @@ PAGES["transparency"] = {
 <p>Everything we publish and change is recorded in public, like code: <a href="https://github.com/gon-foundation">github.com/gon-foundation</a>.</p>
 <ul>
 <li>Every change comes as a pull request, with its reason, and stays visible whether it is accepted or not.</li>
-<li>Nothing is rewritten. Mistakes are corrected by adding a correction (<a href="https://github.com/gon-foundation/gravitnet/blob/main/specs/history-keeper.md">History Keeper</a>).</li>
+<li>Nothing is rewritten. Mistakes are corrected by adding a correction (<a href="https://github.com/gon-foundation/history-keeper">History Keeper</a>).</li>
 <li>Candidates for future protocols and infrastructures are proposed the same way, with test cases.</li>
 </ul>
 <p>The aim goes back to 2015 and Decipial, a set of decentralised principles. Methods and technologies have changed, the aim has not: to make information, including protected information, accessible to every person and to guard it. "Human dignity shall be inviolable." (German Basic Law, Article 1).</p>
@@ -842,7 +842,7 @@ by writing to the address above.</p>"""},
 
 # ── principle (home page, under the intro) ───────────────────────────────
 GROVER = "https://github.com/gon-foundation/gravit-grover"
-HISTORY_KEEPER = "https://github.com/gon-foundation/gravitnet/blob/main/specs/history-keeper.md"
+HISTORY_KEEPER = "https://github.com/gon-foundation/history-keeper"
 PRINCIPLE = {
     "de": {
         "title": "Verifikation",
@@ -976,8 +976,49 @@ TRIAD = [
     ("continuum", "Gravit Continuum", "Where consensus emerges", False, "https://gravitopennetwork.org/continuum/"),
     ("quantum", "Gravit Quantum", "Where time confirms truth", False, "https://gravitopennetwork.org/quantum/"),
 ]
+# ── Two short explanations under the Verification paragraph (Alex, 2 Dec 2026: documentation, not only a GitHub link) ──
+DOC_TILES = {
+    "de": [("History Keeper",
+            "Ein Journal von Aussagen, das nur ergänzt wird. Jede Prüfung, jeder Widerspruch und jede Korrektur kommt als neuer Eintrag hinzu; "
+            "die Einträge sind in einem Merkle-Baum verkettet (wie bei Certificate Transparency, RFC 9162), sodass jede nachträgliche Änderung auffällt. "
+            "Eine Zeit gilt erst als Tatsache, wenn mindestens zwei unabhängige Zeitstempeldienste sie bestätigen.", HISTORY_KEEPER),
+           ("Gravit Grover",
+            "Eine klassische Suche nach der Hypothese, die am besten zu unabhängigen Belegen passt. Die Gower-Ähnlichkeit vergleicht Hypothesen über "
+            "Parameter verschiedener Art (Zahlen, Kategorien, ja/nein) auf einer Skala von 0 bis 1; Hypothesen, die zum Gesamtbild passen, werden "
+            "wiederholt verstärkt, nach der Idee der Quantensuche von Grover. Sie läuft auf gewöhnlichen Computern und beansprucht keinen Quantenvorteil.", GROVER)],
+    "fr": [("History Keeper",
+            "Un journal d’affirmations auquel on ne fait qu’ajouter. Chaque vérification, contradiction ou correction devient une nouvelle entrée ; "
+            "les entrées sont chaînées dans un arbre de Merkle (comme Certificate Transparency, RFC 9162), de sorte que toute modification ultérieure est détectée. "
+            "Une date ne compte comme un fait que si au moins deux services d’horodatage indépendants la confirment.", HISTORY_KEEPER),
+           ("Gravit Grover",
+            "Une recherche classique de l’hypothèse qui s’accorde le mieux avec des preuves indépendantes. La similarité de Gower compare les hypothèses "
+            "sur des paramètres de nature différente (nombres, catégories, oui/non) sur une échelle de 0 à 1 ; les hypothèses cohérentes avec l’ensemble "
+            "sont amplifiées à chaque tour, selon l’idée de la recherche quantique de Grover. Elle fonctionne sur des ordinateurs ordinaires et ne revendique aucun avantage quantique.", GROVER)],
+    "it": [("History Keeper",
+            "Un registro di affermazioni a cui si può solo aggiungere. Ogni verifica, contraddizione o correzione diventa una nuova voce; "
+            "le voci sono concatenate in un albero di Merkle (come in Certificate Transparency, RFC 9162), così ogni modifica successiva viene scoperta. "
+            "Un orario vale come fatto solo se almeno due servizi di marcatura temporale indipendenti lo confermano.", HISTORY_KEEPER),
+           ("Gravit Grover",
+            "Una ricerca classica dell’ipotesi che meglio concorda con prove indipendenti. La similarità di Gower confronta le ipotesi su parametri "
+            "di tipo diverso (numeri, categorie, sì/no) su una scala da 0 a 1; le ipotesi coerenti con il quadro d’insieme vengono amplificate a ogni passo, "
+            "secondo l’idea della ricerca quantistica di Grover. Funziona su computer ordinari e non rivendica alcun vantaggio quantistico.", GROVER)],
+    "en": [("History Keeper",
+            "An append-only journal of claims. Every check, contradiction and correction is added as a new entry; the entries are chained in a "
+            "Merkle tree (as in Certificate Transparency, RFC 9162), so any later change to a past entry is detected. "
+            "A time counts as a fact only when at least two independent time-stamping authorities confirm it.", HISTORY_KEEPER),
+           ("Gravit Grover",
+            "A classical search for the hypothesis that best fits independent evidence. Gower similarity compares hypotheses across parameters "
+            "of different kinds (numbers, categories, yes/no) on one scale from 0 to 1; hypotheses consistent with the whole picture are amplified "
+            "round after round, following the idea of Grover's quantum search. It runs on ordinary computers and claims no quantum speed-up.", GROVER)],
+}
+DOC_MORE = {"de": "Code und Dokumentation auf GitHub", "fr": "Code et documentation sur GitHub",
+            "it": "Codice e documentazione su GitHub", "en": "Code and documentation on GitHub"}
+def doc_tiles(l):
+    return '<div class="doc-tiles">' + "".join(
+        f'<div class="doc-tile" tabindex="0"><div class="doc-tile-name">{t}</div><p>{d}</p>'
+        f'<a href="{u}">{DOC_MORE[l]} →</a></div>' for t, d, u in DOC_TILES[l]) + "</div>\n"
 _principle = {l: (f'<p>{HOME["intro"][l]}</p>\n<section class="principle"><h2>{PRINCIPLE[l]["title"]}</h2>'
-                  f'<p class="principle-lead">{PRINCIPLE[l]["lead"]}</p><p>{PRINCIPLE[l]["body"]}</p>'
+                  f'<p class="principle-lead">{PRINCIPLE[l]["lead"]}</p><p>{PRINCIPLE[l]["body"]}</p>{doc_tiles(l)}'
                   f'<p class="principle-truth">{PRINCIPLE[l]["truth"]}</p><blockquote>{PRINCIPLE[l]["quote"]}</blockquote>'
                   f'<p>{PRINCIPLE[l]["method"]}</p><p class="principle-truth">{PRINCIPLE[l]["verify"]}</p>'
                   f'<p class="note">{PRINCIPLE[l]["amodei"]}</p><p>{PRINCIPLE[l]["purpose"]}</p></section>\n')
