@@ -213,7 +213,8 @@ def inner(root, lang, slug, draft):
     body = p["body"][lang]
     body = (body.replace("{board}", board_html(root, lang))
                 .replace("{statutes}", statutes_html(lang) if "{statutes}" in body else "")
-                .replace("{news}", news_html(lang) if "{news}" in body else ""))
+                .replace("{news}", news_html(lang) if "{news}" in body else "")
+                .replace("{latest}", news_html(lang, 3) if "{latest}" in body else ""))
     title = p["title"][lang]
     main = f"""  <main class="page-main">
     <article class="content">
