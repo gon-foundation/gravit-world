@@ -22,6 +22,12 @@ sys.path.insert(0, str(ROOT / "src"))
 from content import site as C  # noqa: E402
 
 DIST = ROOT / "dist"
+
+
+def _v(name):
+    """Version tag for an asset, so browsers fetch the new file after each deploy (cache is 7 days)."""
+    import hashlib
+    return hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:10]
 TPL = ROOT / "src" / "templates"
 
 
@@ -155,9 +161,9 @@ def shell(root, lang, slug, title, description, main, draft):
   <meta property="og:type" content="website" />
 {alternates}
   <link rel="icon" type="image/png" sizes="512x512" href="{root}/android-chrome-512x512.png" />
-  <link rel="stylesheet" href="{root}/assets/site.css" />
-  <link rel="stylesheet" href="{root}/assets/theme.css" />
-  <script src="{root}/assets/theme.js"></script>
+  <link rel="stylesheet" href="{root}/assets/site.css?v={_v("site.css")}" />
+  <link rel="stylesheet" href="{root}/assets/theme.css?v={_v("theme.css")}" />
+  <script src="{root}/assets/theme.js?v={_v("theme.js")}"></script>
   {pending_css}
 </head>
 <body>
@@ -224,9 +230,9 @@ ROOT_INDEX = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gravit Open Network Foundation</title>
-<link rel="stylesheet" href="{root}/assets/site.css" />
-<link rel="stylesheet" href="{root}/assets/theme.css" />
-<script src="{root}/assets/theme.js"></script>
+<link rel="stylesheet" href="{root}/assets/site.css?v={vsite}" />
+<link rel="stylesheet" href="{root}/assets/theme.css?v={vtheme}" />
+<script src="{root}/assets/theme.js?v={vjs}"></script>
 <script>
 (function(){{var l=(navigator.languages||[navigator.language||"de"]).map(function(x){{return x.slice(0,2)}});
 var ok={ok};for(var i=0;i<l.length;i++){{if(ok.indexOf(l[i])>=0){{location.replace("{root}/"+l[i]+"/");return}}}}
@@ -249,7 +255,7 @@ def main() -> int:
 
     def root_index(langs, sub=""):
         links = " · ".join(f'<a href="{root}/{l}/{sub}" lang="{l}">{C.LANG_NAMES[l]}</a>' for l in langs)
-        page = ROOT_INDEX.format(root=root, ok=json.dumps(langs), links=links)
+        page = ROOT_INDEX.format(root=root, ok=json.dumps(langs), links=links, vsite=_v("site.css"), vtheme=_v("theme.css"), vjs=_v("theme.js"))
         return page.replace('+l[i]+"/"', f'+l[i]+"/{sub}"').replace('"/de/");', f'"/de/{sub}");') if sub else page
     out = {"index.html": root_index(C.ALL_LANGS)}
     # /blog/ (also reached from gon.foundation/blog): to the blog in the reader's language (German, French or Italian)
@@ -275,7 +281,7 @@ def main() -> int:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
 
-    refs = {m for t in out.values() for m in re.findall(r'(?:src|href|srcset)="' + re.escape(root) + r'(/[^"# ]+)', t)}
+    refs = {m for t in out.values() for m in re.findall(r'(?:src|href|srcset)="' + re.escape(root) + r'(/[^"#? ]+)', t)}
     missing = sorted(r for r in refs if not (DIST / r.lstrip("/")).exists() and not (DIST / r.lstrip("/") / "index.html").exists())
     if missing:
         print("Broken internal links/assets: " + ", ".join(missing), file=sys.stderr)

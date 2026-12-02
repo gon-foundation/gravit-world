@@ -694,3 +694,5 @@ html[data-theme="light"] .lang-menu .lang-list a { color: var(--text); }
   .footer-links, .family { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
   .content { overflow-wrap: anywhere; }
 }
+.lang-menu summary::marker { content: ""; }
+.lang-menu:not([open]) .lang-list { display: none; }
