@@ -846,26 +846,26 @@ HISTORY_KEEPER = "https://github.com/gon-foundation/gravitnet/blob/main/specs/hi
 PRINCIPLE = {
     "de": {
         "title": "Verifikation",
-        "lead": "Seit mehr als zweihundert Jahren ist Verifikation der entscheidende Faktor des Fortschritts – "
+        "lead": "Seit mehr als zweihundert Jahren ist Verifikation der entscheidende Faktor des Fortschritts, "
                 "in Wissenschaft, Recht und Finanzwesen und heute in der künstlichen Intelligenz.",
         "body": f'In Gravit Open Network trägt jedes Ereignis einen Zeitstempel. Der <a href="{HISTORY_KEEPER}">History Keeper</a> '
                 "bewahrt jedes Ereignis in einem Protokoll, das nur ergänzt und von niemandem umgeschrieben werden kann. "
                 f'Ereignisse werden nach ihren Parametern klassifiziert (<a href="{GROVER}">Gower-Ähnlichkeit</a>), konsistente '
                 f'Hypothesen werden verstärkt (nach dem Vorbild des <a href="{GROVER}">Grover-Algorithmus</a>), und durch die '
                 "Konvergenz unabhängiger Belege wird als Wahrheit festgestellt, was der Verifikation standhält. Wie Gödel gezeigt hat, "
-                "kann kein hinreichend mächtiges formales System jede in ihm formulierbare Wahrheit beweisen – deshalb wird Wahrheit "
+                "kann kein hinreichend mächtiges formales System jede in ihm formulierbare Wahrheit beweisen, deshalb wird Wahrheit "
                 "nie einfach erklärt, sondern durch Verifikation fortlaufend erhalten.",
         "truth": "Jeder hat seine eigene Sicht der Dinge. Die Wahrheit ist eine.",
         "quote": "Ein Symbol lässt sich leicht auf Hochglanz polieren. Geschichte lässt sich nicht auslöschen.",
-        "method": 'Wir arbeiten so, wie wir es erklären. In unserer eigenen Forschung – in Laborumgebungen, auf der Suche nach tragfähigen Theorien und nach der Konvergenz unterschiedlicher Faktoren – wenden wir genau die Methoden an, die wir vorschlagen, und keine anderen: Jedes Ergebnis trägt seinen Zeitstempel und seine Geschichte, und jede Aussage muss durch Code reproduzierbar sein. So prüfen wir an uns selbst, was wir der Menschheit anbieten.',
-        "verify": 'Jeder muss jederzeit selbst überprüfen können, was wir bewiesen, begründet und veröffentlicht haben – ohne uns zu fragen und ohne uns vertrauen zu müssen.',
-        "amodei": 'Denselben Gedanken – unabhängige Überprüfung durch Dritte – formuliert Dario Amodei, CEO von Anthropic, in <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (September 2026): „it seems vital to have a neutral third party who can actually see the details“ – „the public deserves to know what is going on.“',
+        "method": 'Wir arbeiten so, wie wir es erklären. In unserer eigenen Forschung, in Laborumgebungen, auf der Suche nach tragfähigen Theorien und nach der Konvergenz unterschiedlicher Faktoren, wenden wir genau die Methoden an, die wir vorschlagen, und keine anderen: Jedes Ergebnis trägt seinen Zeitstempel und seine Geschichte, und jede Aussage muss durch Code reproduzierbar sein. So prüfen wir an uns selbst, was wir der Menschheit anbieten.',
+        "verify": 'Jeder muss jederzeit selbst überprüfen können, was wir bewiesen, begründet und veröffentlicht haben, ohne uns zu fragen und ohne uns vertrauen zu müssen.',
+        "amodei": 'Denselben Gedanken, unabhängige Überprüfung durch Dritte, formuliert Dario Amodei, CEO von Anthropic, in <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (September 2026): „it seems vital to have a neutral third party who can actually see the details“, „the public deserves to know what is going on.“',
         "purpose": "Unser Ziel ist es, gemeinsam mit unseren Mitstreitern bleibende Werte für künftige Generationen zu schaffen. "
                    "Weil wir es erklären, sind wir verpflichtet, es zu erfüllen.",
     },
     "fr": {
         "title": "Vérification",
-        "lead": "Depuis plus de deux cents ans, la vérification est le facteur décisif du progrès – "
+        "lead": "Depuis plus de deux cents ans, la vérification est le facteur décisif du progrès, "
                 "dans la science, le droit, la finance et aujourd'hui l'intelligence artificielle.",
         "body": f'Dans Gravit Open Network, chaque événement porte un horodatage. Le <a href="{HISTORY_KEEPER}">History Keeper</a> '
                 "conserve chaque événement dans un registre que l'on peut seulement compléter et que personne ne peut réécrire. "
@@ -876,15 +876,15 @@ PRINCIPLE = {
                 "vérité n'est jamais simplement déclarée, mais maintenue en permanence par la vérification.",
         "truth": "Chacun a sa propre version des faits. La vérité est une.",
         "quote": "Un symbole se polit facilement jusqu'à briller. L'histoire ne peut pas être effacée.",
-        "method": "Nous travaillons comme nous le déclarons. Dans notre propre recherche – dans des environnements de laboratoire, en quête de théories solides et de convergences entre différents facteurs – nous appliquons exactement les méthodes que nous proposons, et aucune autre : chaque résultat porte son horodatage et son histoire, et chaque affirmation doit être reproductible par le code. Ainsi, nous éprouvons sur nous-mêmes ce que nous proposons à l'humanité.",
-        "verify": 'Chacun doit pouvoir vérifier à tout moment, par lui-même, ce que nous avons démontré, justifié et publié – sans nous le demander et sans devoir nous faire confiance.',
-        "amodei": 'La même idée – la vérification indépendante par un tiers – est formulée par Dario Amodei, CEO d\'Anthropic, dans <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (septembre 2026) : « it seems vital to have a neutral third party who can actually see the details » – « the public deserves to know what is going on. »',
+        "method": "Nous travaillons comme nous le déclarons. Dans notre propre recherche, dans des environnements de laboratoire, en quête de théories solides et de convergences entre différents facteurs, nous appliquons exactement les méthodes que nous proposons, et aucune autre : chaque résultat porte son horodatage et son histoire, et chaque affirmation doit être reproductible par le code. Ainsi, nous éprouvons sur nous-mêmes ce que nous proposons à l'humanité.",
+        "verify": 'Chacun doit pouvoir vérifier à tout moment, par lui-même, ce que nous avons démontré, justifié et publié, sans nous le demander et sans devoir nous faire confiance.',
+        "amodei": 'La même idée, la vérification indépendante par un tiers, est formulée par Dario Amodei, CEO d\'Anthropic, dans <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (septembre 2026) : « it seems vital to have a neutral third party who can actually see the details », « the public deserves to know what is going on. »',
         "purpose": "Notre but, avec nos compagnons de route, est de créer une valeur durable pour les générations futures. "
                    "Parce que nous le déclarons, nous sommes tenus de l'accomplir.",
     },
     "it": {
         "title": "Verifica",
-        "lead": "Da oltre duecento anni la verifica è il fattore decisivo del progresso – "
+        "lead": "Da oltre duecento anni la verifica è il fattore decisivo del progresso, "
                 "nella scienza, nel diritto, nella finanza e oggi nell'intelligenza artificiale.",
         "body": f'In Gravit Open Network ogni evento porta una marca temporale. Il modulo <a href="{HISTORY_KEEPER}">History Keeper</a> '
                 "conserva ogni evento in un registro che può essere solo integrato e che nessuno può riscrivere. "
@@ -895,28 +895,28 @@ PRINCIPLE = {
                 "non viene mai semplicemente dichiarata, ma mantenuta costantemente dalla verifica.",
         "truth": "Ognuno ha la propria versione dei fatti. La verità è una sola.",
         "quote": "Un simbolo si lucida facilmente fino a farlo brillare. La storia non si può cancellare.",
-        "method": "Lavoriamo come dichiariamo. Nella nostra ricerca – in ambienti di laboratorio, alla ricerca di teorie solide e di convergenze tra fattori diversi – applichiamo esattamente i metodi che proponiamo, e nessun altro: ogni risultato porta la sua marca temporale e la sua storia, e ogni affermazione deve essere riproducibile dal codice. Così verifichiamo su noi stessi ciò che proponiamo all'umanità.",
-        "verify": 'Chiunque deve poter verificare in qualsiasi momento, da sé, ciò che abbiamo dimostrato, motivato e pubblicato – senza chiederlo a noi e senza doverci dare fiducia.',
-        "amodei": 'La stessa idea – la verifica indipendente da parte di terzi – è formulata da Dario Amodei, CEO di Anthropic, in <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (settembre 2026): «it seems vital to have a neutral third party who can actually see the details» – «the public deserves to know what is going on.»',
+        "method": "Lavoriamo come dichiariamo. Nella nostra ricerca, in ambienti di laboratorio, alla ricerca di teorie solide e di convergenze tra fattori diversi, applichiamo esattamente i metodi che proponiamo, e nessun altro: ogni risultato porta la sua marca temporale e la sua storia, e ogni affermazione deve essere riproducibile dal codice. Così verifichiamo su noi stessi ciò che proponiamo all'umanità.",
+        "verify": 'Chiunque deve poter verificare in qualsiasi momento, da sé, ciò che abbiamo dimostrato, motivato e pubblicato, senza chiederlo a noi e senza doverci dare fiducia.',
+        "amodei": 'La stessa idea, la verifica indipendente da parte di terzi, è formulata da Dario Amodei, CEO di Anthropic, in <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (settembre 2026): «it seems vital to have a neutral third party who can actually see the details», «the public deserves to know what is going on.»',
         "purpose": "Il nostro scopo, insieme ai nostri compagni di strada, è creare un valore duraturo per le generazioni future. "
                    "Poiché lo dichiariamo, siamo tenuti a realizzarlo.",
     },
     "en": {
         "title": "Verification",
-        "lead": "For more than two hundred years, verification has been the decisive factor of progress – "
+        "lead": "For more than two hundred years, verification has been the decisive factor of progress, "
                 "in science, law, finance and now in artificial intelligence.",
         "body": f'In Gravit Open Network every event carries a timestamp. The <a href="{HISTORY_KEEPER}">History Keeper</a> '
                 "preserves every event in an append-only record that no one can rewrite. "
                 f'Events are classified by their parameters (<a href="{GROVER}">Gower similarity</a>), consistent hypotheses are '
                 f'amplified (inspired by <a href="{GROVER}">Grover\'s algorithm</a>), and through the convergence of independent '
                 "evidence what withstands verification is established as truth. As Gödel showed, no sufficiently powerful formal "
-                "system can prove every truth it can express – which is why truth is never simply declared, but continuously "
+                "system can prove every truth it can express, which is why truth is never simply declared, but continuously "
                 "maintained by verification.",
         "truth": "Everyone has their own version of the facts. The truth is one.",
         "quote": "A symbol can easily be polished to a shine. History cannot be erased.",
-        "method": 'We work the way we declare. In our own research – in laboratory sandboxes, in the search for sound theories and for convergence between different factors – we use exactly the methods we propose, and no others: every result carries its timestamp and its history, and every claim must be reproducible by code. In this way we test on ourselves what we offer to humanity.',
-        "verify": 'Anyone, at any time, must be able to verify independently what we have proven, justified and published – without asking us and without having to trust us.',
-        "amodei": 'The same idea – independent verification by a third party – is set out by Dario Amodei, CEO of Anthropic, in <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (September 2026): “it seems vital to have a neutral third party who can actually see the details” – “the public deserves to know what is going on.”',
+        "method": 'We work the way we declare. In our own research, in laboratory sandboxes, in the search for sound theories and for convergence between different factors, we use exactly the methods we propose, and no others: every result carries its timestamp and its history, and every claim must be reproducible by code. In this way we test on ourselves what we offer to humanity.',
+        "verify": 'Anyone, at any time, must be able to verify independently what we have proven, justified and published, without asking us and without having to trust us.',
+        "amodei": 'The same idea, independent verification by a third party, is set out by Dario Amodei, CEO of Anthropic, in <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> (September 2026): “it seems vital to have a neutral third party who can actually see the details”, “the public deserves to know what is going on.”',
         "purpose": "Our purpose, together with our fellow founders, is to create lasting value for future generations. "
                    "Because we declare it, we are bound to deliver it.",
     },
@@ -982,7 +982,45 @@ _principle = {l: (f'<p>{HOME["intro"][l]}</p>\n<section class="principle"><h2>{P
                   f'<p>{PRINCIPLE[l]["method"]}</p><p class="principle-truth">{PRINCIPLE[l]["verify"]}</p>'
                   f'<p class="note">{PRINCIPLE[l]["amodei"]}</p><p>{PRINCIPLE[l]["purpose"]}</p></section>\n')
               for l in LANGS}
-PAGES["foundation"]["body"] = {l: _principle[l] + PAGES["foundation"]["body"][l] for l in LANGS}
+# ── The network in brief (moved from gravitopennetwork.org/foundation/ on 2 Dec 2026; that page now redirects here) ──
+NETWORK_TEXT = {
+    "en": ("About the network",
+           "Gravit Open Network is a distributed infrastructure for epistemic execution and verifiable knowledge. "
+           "It introduces Epistemic Execution Systems (EES) as a standard that preserves origin, reasoning, and conditions "
+           "of every AI-generated output as an immutable structure, forming the Gravit Triad infrastructure built upon it.",
+           "Verification is a system primitive, and truth is treated as a continuously maintained state rather than a declared "
+           "outcome. Independent validators operate as epistemic agents within a multi-agent verification system that transforms "
+           "probabilistic outputs into stable epistemic states.",
+           "Mainnet: 12 December 2026, see"),
+    "de": ("Über das Netzwerk",
+           "Gravit Open Network ist eine verteilte Infrastruktur für epistemische Ausführung und überprüfbares Wissen. "
+           "Es führt Epistemic Execution Systems (EES) als Standard ein, der Ursprung, Begründung und Bedingungen jedes "
+           "KI-erzeugten Ergebnisses als unveränderliche Struktur bewahrt und die darauf aufbauende Infrastruktur der Gravit-Triade bildet.",
+           "Verifikation ist ein Grundbaustein des Systems, und Wahrheit gilt als fortlaufend gepflegter Zustand statt als erklärtes "
+           "Ergebnis. Unabhängige Validatoren wirken als epistemische Agenten in einem Multi-Agenten-Verifikationssystem, das "
+           "wahrscheinlichkeitsbasierte Ergebnisse in stabile epistemische Zustände überführt.",
+           "Mainnet: 12. Dezember 2026, siehe"),
+    "fr": ("À propos du réseau",
+           "Gravit Open Network est une infrastructure distribuée pour l’exécution épistémique et la connaissance vérifiable. "
+           "Il introduit les Epistemic Execution Systems (EES), un standard qui préserve l’origine, le raisonnement et les conditions "
+           "de chaque résultat produit par l’IA sous une forme immuable, et qui fonde l’infrastructure de la triade Gravit.",
+           "La vérification est une brique de base du système, et la vérité est traitée comme un état entretenu en permanence plutôt "
+           "que comme un résultat proclamé. Des validateurs indépendants agissent comme agents épistémiques dans un système de "
+           "vérification multi-agents qui transforme des résultats probabilistes en états épistémiques stables.",
+           "Mainnet : 12 décembre 2026, voir"),
+    "it": ("Sulla rete",
+           "Gravit Open Network è un’infrastruttura distribuita per l’esecuzione epistemica e la conoscenza verificabile. "
+           "Introduce gli Epistemic Execution Systems (EES), uno standard che conserva origine, ragionamento e condizioni di ogni "
+           "risultato prodotto dall’IA come struttura immutabile, e su cui si fonda l’infrastruttura della triade Gravit.",
+           "La verifica è un elemento fondamentale del sistema, e la verità è trattata come uno stato mantenuto continuamente invece "
+           "che come un risultato dichiarato. Validatori indipendenti operano come agenti epistemici in un sistema di verifica "
+           "multi-agente che trasforma risultati probabilistici in stati epistemici stabili.",
+           "Mainnet: 12 dicembre 2026, vedi"),
+}
+_network = {l: (f'<h2>{NETWORK_TEXT[l][0]}</h2>\n<p>{NETWORK_TEXT[l][1]}</p>\n<p>{NETWORK_TEXT[l][2]}</p>\n'
+                f'<p>{NETWORK_TEXT[l][3]} <a href="https://gravitopennetwork.org/mainnet/">gravitopennetwork.org/mainnet</a>.</p>\n')
+            for l in LANGS}
+PAGES["foundation"]["body"] = {l: _principle[l] + _network[l] + PAGES["foundation"]["body"][l] for l in LANGS}
 # ── Foundation news: OVAIC and Agora (added 27 Nov 2026, facts from ovaic.org and agoranet.work) ──
 NEWS += [
     ("2026-10-19",
