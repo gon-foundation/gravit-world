@@ -671,3 +671,26 @@ footer .footer-links { transform: none; }
 html[data-theme="light"] .doc-tile { background: rgba(255, 255, 255, 0.9); }
 html[data-theme="light"] .doc-tile-name { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .doc-tile { transition: none; } .doc-tile:hover { transform: none; } }
+
+/* Language menu for 22 languages (2 Dec 2026) and the line naming the legally binding versions */
+.lang-menu { position: relative; }
+.lang-menu summary { list-style: none; cursor: pointer; text-transform: uppercase; color: #fff; letter-spacing: 0.14em;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 999px; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary::before { content: "🌐"; font-size: 13px; }
+.lang-menu .lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 2px 14px; padding: 12px 14px; background: rgba(2, 12, 30, 0.97); border: 1px solid var(--card-border); border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+.lang-menu .lang-list a { color: rgba(225, 240, 255, 0.86); text-decoration: none; font-size: 14px; letter-spacing: 0; text-transform: none; padding: 4px 2px; white-space: nowrap; }
+.lang-menu .lang-list a:hover, .lang-menu .lang-list a[aria-current="true"] { color: #fff; text-decoration: underline; }
+html[data-theme="light"] .lang-menu summary { color: var(--text); }
+html[data-theme="light"] .lang-menu .lang-list { background: rgba(255, 255, 255, 0.98); }
+html[data-theme="light"] .lang-menu .lang-list a { color: var(--text); }
+.footer-binding { font-size: 13px; color: var(--muted); margin: 6px 0; text-align: center; }
+.footer-binding a { color: inherit; text-decoration: underline; }
+/* Phones (2 Dec 2026): menus wrap instead of widening the page */
+@media (max-width: 640px) {
+  header nav ul { flex-wrap: wrap; justify-content: flex-start; row-gap: 10px; }
+  .footer-links, .family { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .content { overflow-wrap: anywhere; }
+}

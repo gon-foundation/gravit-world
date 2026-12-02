@@ -39,14 +39,20 @@ def href(root: str, lang: str, slug: str | None) -> str:
 def nav(root, lang, current):
     return "\n".join(
         f'        <li><a href="{href(root, lang, s)}"{" aria-current=\"page\"" if s == current else ""}>{C.LABELS[s][lang]}</a></li>'
-        for s in C.NAV)
+        for s in C.NAV if lang in page_langs(s))
 
 
 def lang_switch(root, lang, slug):
-    langs = page_langs(slug) if slug else C.LANGS
-    return " ".join(
-        f'<a href="{href(root, l, slug)}" hreflang="{l}" lang="{l}" title="{C.LANG_NAMES[l]}"'
-        f'{" aria-current=\"true\"" if l == lang else ""}>{l}</a>' for l in langs)
+    langs = page_langs(slug) if slug else C.ALL_LANGS
+    if len(langs) <= 4:
+        return " ".join(
+            f'<a href="{href(root, l, slug)}" hreflang="{l}" lang="{l}" title="{C.LANG_NAMES[l]}"'
+            f'{" aria-current=\"true\"" if l == lang else ""}>{l}</a>' for l in langs)
+    items = "".join(
+        f'<a href="{href(root, l, slug)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{C.LANG_NAMES[l]}</a>'
+        for l in langs)
+    return (f'<details class="lang-menu"><summary aria-label="Language">{lang}</summary>'
+            f'<div class="lang-list">{items}</div></details>')
 
 
 FAMILY = {  # same strip as on gravit.space and gravitverifier.space; this site is the Foundation
@@ -67,12 +73,17 @@ def family(lang):
 
 
 def footer(root, lang):
-    links = " ".join(f'<a href="{href(root, lang, s)}">{C.LABELS[s][lang]}</a>' for s in C.FOOTER_NAV)
+    info = lang in C.INFO_LANGS
+    links = " ".join(f'<a href="{href(root, lang, s)}">{C.LABELS[s][lang]}</a>' for s in (C.INFO_FOOTER if info else C.FOOTER_NAV))
+    binding = ""
+    if info:  # the legal documents exist in German, French and Italian only
+        binding = (f'\n    <p class="footer-binding">{C.INFO[lang]["binding"]} <a href="{root}/de/" lang="de">Deutsch</a> · '
+                   f'<a href="{root}/fr/" lang="fr">Français</a> · <a href="{root}/it/" lang="it">Italiano</a></p>')
     # same icons, order and markup as the gravit.space footer
     social = (TPL / "socials.html").read_text(encoding="utf-8")
     return f"""  <footer>
     {family(lang)}
-    <nav class="footer-links" aria-label="Legal">{links}</nav>
+    <nav class="footer-links" aria-label="Legal">{links}</nav>{binding}
     <p class="footer-copy">{C.COMMON["copyright"][lang]}</p>
     {social}
     <div class="footer-origin"><span>{C.COMMON["from"][lang]}</span><span class="flag-emoji" role="img" aria-label="Schweiz">🇨🇭</span><span>{C.COMMON["to_world"][lang]}</span></div>
@@ -127,7 +138,7 @@ def news_html(lang, limit=None):
 def shell(root, lang, slug, title, description, main, draft):
     alternates = "\n".join(
         f'  <link rel="alternate" hreflang="{l}" href="{C.SITE_URL}{href("", l, slug)}" />'
-        for l in (page_langs(slug) if slug else C.LANGS))
+        for l in (page_langs(slug) if slug else C.ALL_LANGS))
     banner = ('<div style="background:#3a2a00;color:#ffd27a;text-align:center;font-size:12px;padding:6px;letter-spacing:.05em">'
               'PREVIEW — highlighted texts await confirmation</div>') if draft else ""
     pending_css = "<style>.pending{background:#5a4100;color:#ffe6a6;padding:2px 6px;border-radius:4px}</style>" if draft else ""
@@ -196,7 +207,7 @@ def inner(root, lang, slug, draft):
     body = p["body"][lang]
     body = (body.replace("{board}", board_html(root, lang))
                 .replace("{statutes}", statutes_html(lang) if "{statutes}" in body else "")
-                .replace("{news}", news_html(lang)))
+                .replace("{news}", news_html(lang) if "{news}" in body else ""))
     title = p["title"][lang]
     main = f"""  <main class="page-main">
     <article class="content">
@@ -218,12 +229,12 @@ ROOT_INDEX = """<!DOCTYPE html>
 <script src="{root}/assets/theme.js"></script>
 <script>
 (function(){{var l=(navigator.languages||[navigator.language||"de"]).map(function(x){{return x.slice(0,2)}});
-var ok=["de","fr","it","en"];for(var i=0;i<l.length;i++){{if(ok.indexOf(l[i])>=0){{location.replace("{root}/"+l[i]+"/");return}}}}
+var ok={ok};for(var i=0;i<l.length;i++){{if(ok.indexOf(l[i])>=0){{location.replace("{root}/"+l[i]+"/");return}}}}
 location.replace("{root}/de/");}})();
 </script></head>
 <body><main class="page-main"><div class="content" style="text-align:center">
 <h1>Gravit Open Network Foundation</h1>
-<p><a href="{root}/de/">Deutsch</a> · <a href="{root}/fr/">Français</a> · <a href="{root}/it/">Italiano</a> · <a href="{root}/en/">English</a></p>
+<p>{links}</p>
 </div></main></body></html>
 """
 
@@ -236,13 +247,14 @@ def main() -> int:
     draft = not a.production
     root = a.base.rstrip("/")
 
-    out = {"index.html": ROOT_INDEX.format(root=root)}
-    # /blog/ (also reached from gon.foundation/blog): to the blog in the reader's language
-    out["blog/index.html"] = (ROOT_INDEX.format(root=root)
-                              .replace('+l[i]+"/"', '+l[i]+"/blog/"').replace('"/de/");', '"/de/blog/");')
-                              .replace('/de/">Deutsch', '/de/blog/">Deutsch').replace('/fr/">Fr', '/fr/blog/">Fr')
-                              .replace('/it/">It', '/it/blog/">It').replace('/en/">English', '/en/blog/">English'))
-    for lang in C.LANGS:
+    def root_index(langs, sub=""):
+        links = " · ".join(f'<a href="{root}/{l}/{sub}" lang="{l}">{C.LANG_NAMES[l]}</a>' for l in langs)
+        page = ROOT_INDEX.format(root=root, ok=json.dumps(langs), links=links)
+        return page.replace('+l[i]+"/"', f'+l[i]+"/{sub}"').replace('"/de/");', f'"/de/{sub}");') if sub else page
+    out = {"index.html": root_index(C.ALL_LANGS)}
+    # /blog/ (also reached from gon.foundation/blog): to the blog in the reader's language (German, French or Italian)
+    out["blog/index.html"] = root_index(C.LEGAL_LANGS, "blog/")
+    for lang in C.ALL_LANGS:
         out[f"{lang}/index.html"] = home(root, lang, draft)
         for slug in C.PAGES:
             if lang in page_langs(slug):

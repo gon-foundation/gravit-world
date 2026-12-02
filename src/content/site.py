@@ -1081,3 +1081,68 @@ NEWS += [
      '<a href="https://agoranet.work/">agoranet.work</a>'),
 ]
 NEWS.sort(key=lambda e: e[0], reverse=True)
+
+# ── 22 languages (Alex, 2 Dec 2026) ───────────────────────────────────────
+# German, French and Italian are the legal languages: the full site, with every document Swiss law requires.
+# All other languages, English included, carry general information about the Foundation only;
+# their footer links to the legal pages in German and names the legally binding versions.
+from .info_a import T as _TA  # noqa: E402
+from .info_b import T as _TB  # noqa: E402
+from .info_c import T as _TC  # noqa: E402
+
+INFO = {**_TA, **_TB, **_TC}
+LEGAL_LANGS = ["de", "fr", "it"]
+INFO_LANGS = ["en", "es", "pt", "pl", "cs", "sk", "sl", "sr", "hu", "lt", "lv", "et", "sv", "no", "uk", "be", "ru", "ja", "ko"]
+ALL_LANGS = LEGAL_LANGS + INFO_LANGS
+INFO_PAGES = ["foundation", "people", "contact"]
+INFO_FOOTER = ["impressum", "privacy", "statutes"]
+AMODEI = "https://darioamodei.com/post/we-must-pace-the-frontier"
+AMODEI_QUOTE = ("“it seems vital to have a neutral third party who can actually see the details”, "
+                "“the public deserves to know what is going on.”")
+for _l in INFO_LANGS:
+    _t = INFO[_l]
+    LANG_NAMES[_l] = _t["name"]
+    for _s in INFO_PAGES + INFO_FOOTER:
+        LABELS[_s][_l] = _t[_s]
+    COMMON["legal_form"][_l] = _t["legal_form"]
+    COMMON["copyright"][_l] = COMMON["copyright"]["de"]
+    COMMON["from"][_l] = _t["from_"]
+    COMMON["to_world"][_l] = _t["to_world"]
+    COMMON["address"][_l] = _t["address"]
+    COMMON["board"][_l] = _t["board"]
+    HOME["intro"][_l] = _t["intro"]
+    for _slug, _name, _roles in BOARD:
+        _roles[_l] = _t["role_pres"] if _slug == "konviser" else _t["role_vp"]
+
+
+def info_foundation(l):
+    t = INFO[l]
+    f = lambda s: s.replace("{HK}", HISTORY_KEEPER).replace("{GR}", GROVER).replace("{AM}", AMODEI)  # noqa: E731
+    tiles = '<div class="doc-tiles">' + "".join(
+        f'<div class="doc-tile" tabindex="0"><div class="doc-tile-name">{name}</div><p>{text}</p>'
+        f'<a href="{url}">{t["doc_more"]} →</a></div>'
+        for name, text, url in (("History Keeper", t["hk_text"], HISTORY_KEEPER), ("Gravit Grover", t["gr_text"], GROVER))) + "</div>\n"
+    principles = "".join(f"  <li><strong>{a}:</strong> {b}</li>\n" for a, b in t["principles"])
+    return (f'<p>{t["intro"]}</p>\n<section class="principle"><h2>{t["p_title"]}</h2>'
+            f'<p class="principle-lead">{t["p_lead"]}</p><p>{f(t["p_body"])}</p>{tiles}'
+            f'<p class="principle-truth">{t["p_truth"]}</p><blockquote>{t["p_quote"]}</blockquote>'
+            f'<p>{t["p_method"]}</p><p class="principle-truth">{t["p_verify"]}</p>'
+            f'<p class="note">{f(t["p_amodei"])} {AMODEI_QUOTE}</p><p>{t["p_purpose"]}</p></section>\n'
+            f'<h2>{t["net_title"]}</h2>\n<p>{t["net_p1"]}</p>\n<p>{t["net_p2"]}</p>\n'
+            f'<p>{t["net_mainnet"]} <a href="https://gravitopennetwork.org/mainnet/">gravitopennetwork.org/mainnet</a>.</p>\n'
+            f'<h2>{t["about_title"]}</h2>\n<p>{t["about_text"]}</p>\n<dl class="facts">\n'
+            f'  <dt>{t["f_form"]}</dt><dd>{t["f_form_v"]}</dd>\n  <dt>{t["f_seat"]}</dt><dd>{t["f_seat_v"]}</dd>\n'
+            f'  <dt>{t["f_founded"]}</dt><dd>{t["f_founded_v"]}</dd>\n'
+            f'  <dt>{t["f_address"]}</dt><dd>Dufourstrasse 56, 8008 Zürich</dd>\n</dl>\n'
+            f'<h2>{t["purpose_title"]}</h2>\n<p>{t["purpose_text"]}</p>\n'
+            f'<h2>{t["principles_title"]}</h2>\n<ul>\n{principles}</ul>')
+
+
+for _l in INFO_LANGS:
+    PAGES["foundation"]["body"][_l] = info_foundation(_l)
+    PAGES["people"]["tagline"][_l] = INFO[_l]["board"]
+    PAGES["people"]["body"][_l] = "{board}"
+    PAGES["contact"]["tagline"][_l] = "Gravit Open Network Foundation"
+    PAGES["contact"]["body"][_l] = f'<p>{COMMON["address"][_l]}</p>\n<p><a href="/contact/">{INFO[_l]["contact_form"]}</a></p>'
+for _s in PAGES:
+    PAGES[_s]["langs"] = ALL_LANGS if _s in INFO_PAGES else LEGAL_LANGS
