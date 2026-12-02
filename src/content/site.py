@@ -1061,6 +1061,7 @@ NETWORK_TEXT = {
 _network = {l: (f'<h2>{NETWORK_TEXT[l][0]}</h2>\n<p>{NETWORK_TEXT[l][1]}</p>\n<p>{NETWORK_TEXT[l][2]}</p>\n'
                 f'<p>{NETWORK_TEXT[l][3]} <a href="https://gravitopennetwork.org/mainnet/">gravitopennetwork.org/mainnet</a>.</p>\n')
             for l in LANGS}
+_FOUNDATION_LEGAL = dict(PAGES["foundation"]["body"])  # about, purpose, principles; used by foundation_sections()
 PAGES["foundation"]["body"] = {l: _principle[l] + _network[l] + PAGES["foundation"]["body"][l] for l in LANGS}
 # ── Foundation news: OVAIC and Agora (added 27 Nov 2026, facts from ovaic.org and agoranet.work) ──
 NEWS += [
@@ -1146,3 +1147,84 @@ for _l in INFO_LANGS:
     PAGES["contact"]["body"][_l] = f'<p>{COMMON["address"][_l]}</p>\n<p><a href="/contact/">{INFO[_l]["contact_form"]}</a></p>'
 for _s in PAGES:
     PAGES[_s]["langs"] = ALL_LANGS if _s in INFO_PAGES else LEGAL_LANGS
+
+
+# ── Foundation page in six sections with a menu at the top (2 Dec 2026, Alex) ──
+SECTIONS = ("about", "principles", "news", "purpose", "network", "philosophy")
+SECTION_LABELS = {
+    "en": ("About", "Principles", "News", "Purpose", "Gravit Open Network", "Philosophy"),
+    "de": ("Über uns", "Prinzipien", "Aktuelles", "Zweck", "Gravit Open Network", "Philosophie"),
+    "fr": ("À propos", "Principes", "Actualités", "But", "Gravit Open Network", "Philosophie"),
+    "it": ("Chi siamo", "Principi", "Notizie", "Scopo", "Gravit Open Network", "Filosofia"),
+    "es": ("Quiénes somos", "Principios", "Novedades", "Finalidad", "Gravit Open Network", "Filosofía"),
+    "pt": ("Quem somos", "Princípios", "Novidades", "Finalidade", "Gravit Open Network", "Filosofia"),
+    "pl": ("O nas", "Zasady", "Aktualności", "Cel", "Gravit Open Network", "Filozofia"),
+    "cs": ("O nás", "Zásady", "Aktuality", "Účel", "Gravit Open Network", "Filozofie"),
+    "sk": ("O nás", "Zásady", "Aktuality", "Účel", "Gravit Open Network", "Filozofia"),
+    "sl": ("O nas", "Načela", "Novice", "Namen", "Gravit Open Network", "Filozofija"),
+    "sr": ("О нама", "Начела", "Новости", "Сврха", "Gravit Open Network", "Филозофија"),
+    "hu": ("Rólunk", "Alapelvek", "Hírek", "Cél", "Gravit Open Network", "Filozófia"),
+    "lt": ("Apie mus", "Principai", "Naujienos", "Tikslas", "Gravit Open Network", "Filosofija"),
+    "lv": ("Par mums", "Principi", "Jaunumi", "Mērķis", "Gravit Open Network", "Filozofija"),
+    "et": ("Meist", "Põhimõtted", "Uudised", "Eesmärk", "Gravit Open Network", "Filosoofia"),
+    "sv": ("Om oss", "Principer", "Aktuellt", "Syfte", "Gravit Open Network", "Filosofi"),
+    "no": ("Om oss", "Prinsipper", "Aktuelt", "Formål", "Gravit Open Network", "Filosofi"),
+    "uk": ("Про нас", "Принципи", "Новини", "Мета", "Gravit Open Network", "Філософія"),
+    "be": ("Пра нас", "Прынцыпы", "Навіны", "Мэта", "Gravit Open Network", "Філасофія"),
+    "ru": ("О нас", "Принципы", "Новости", "Цель", "Gravit Open Network", "Философия"),
+    "ja": ("私たちについて", "原則", "お知らせ", "目的", "Gravit Open Network", "哲学"),
+    "ko": ("소개", "원칙", "소식", "목적", "Gravit Open Network", "철학"),
+}
+ALL_NEWS = {"de": "Alle Meldungen", "fr": "Toutes les actualités", "it": "Tutte le notizie", "en": "All news"}
+MAINNET_LINK = '<a href="https://gravitopennetwork.org/mainnet/">gravitopennetwork.org/mainnet</a>'
+
+
+def foundation_sections(l):
+    """Body of the Foundation page: a section menu, then About, Principles, News, Purpose, Gravit Open Network, Philosophy."""
+    if l in LANGS:
+        pr, net = PRINCIPLE[l], NETWORK_TEXT[l]
+        about_h, purpose_h, principles_h = [c.split("</h2>", 1)[1].strip() for c in _FOUNDATION_LEGAL[l].split("<h2>")[1:4]]
+        intro, tiles = HOME["intro"][l], doc_tiles(l)
+        v_title, v_lead, v_body = pr["title"], pr["lead"], pr["body"]
+        phil = (pr["truth"], pr["quote"], pr["method"], pr["verify"], pr["amodei"], pr["purpose"])
+        net_title, net_p1, net_p2, mainnet = net
+        news = (f'<p>{mainnet} {MAINNET_LINK}.</p>\n{{latest}}\n'
+                f'<p><a href="/{"de" if l == "en" else l}/news/">{ALL_NEWS[l]} →</a></p>')
+    else:
+        t = INFO[l]
+        f = lambda x: x.replace("{HK}", HISTORY_KEEPER).replace("{GR}", GROVER).replace("{AM}", AMODEI)  # noqa: E731
+        intro = t["intro"]
+        tiles = '<div class="doc-tiles">' + "".join(
+            f'<div class="doc-tile" tabindex="0"><div class="doc-tile-name">{n}</div><p>{x}</p><a href="{u}">{t["doc_more"]} →</a></div>'
+            for n, x, u in (("History Keeper", t["hk_text"], HISTORY_KEEPER), ("Gravit Grover", t["gr_text"], GROVER))) + "</div>\n"
+        v_title, v_lead, v_body = t["p_title"], t["p_lead"], f(t["p_body"])
+        phil = (t["p_truth"], t["p_quote"], t["p_method"], t["p_verify"], f(t["p_amodei"]) + " " + AMODEI_QUOTE, t["p_purpose"])
+        net_title, net_p1, net_p2 = t["net_title"], t["net_p1"], t["net_p2"]
+        news = f'<p>{t["net_mainnet"]} {MAINNET_LINK}.</p>'
+        about_h = (f'<p>{t["about_text"]}</p>\n<dl class="facts">\n'
+                   f'  <dt>{t["f_form"]}</dt><dd>{t["f_form_v"]}</dd>\n  <dt>{t["f_seat"]}</dt><dd>{t["f_seat_v"]}</dd>\n'
+                   f'  <dt>{t["f_founded"]}</dt><dd>{t["f_founded_v"]}</dd>\n'
+                   f'  <dt>{t["f_address"]}</dt><dd>Dufourstrasse 56, 8008 Zürich</dd>\n</dl>')
+        purpose_h = f'<p>{t["purpose_text"]}</p>'
+        principles_h = "<ul>\n" + "".join(f"  <li><strong>{a}:</strong> {b}</li>\n" for a, b in t["principles"]) + "</ul>"
+    labels = dict(zip(SECTIONS, SECTION_LABELS[l]))
+    truth, quote, method, verify, amodei, purpose = phil
+    parts = {
+        "about": f"<p>{intro}</p>\n{about_h}",
+        "principles": principles_h,
+        "news": news,
+        "purpose": purpose_h,
+        "network": (f'<h3>{v_title}</h3>\n<p class="principle-lead">{v_lead}</p>\n<p>{v_body}</p>\n{tiles}'
+                    f'<h3>{net_title}</h3>\n<p>{net_p1}</p>\n<p>{net_p2}</p>'),
+        "philosophy": (f'<p class="principle-truth">{truth}</p>\n<blockquote>{quote}</blockquote>\n<p>{method}</p>\n'
+                       f'<p class="principle-truth">{verify}</p>\n<p class="note">{amodei}</p>\n<p>{purpose}</p>'),
+    }
+    menu = '<nav class="section-menu" aria-label="Foundation"><ul>' + "".join(
+        f'<li><a href="#{k}">{labels[k]}</a></li>' for k in SECTIONS) + "</ul></nav>\n"
+    return menu + "".join(
+        f'<section id="{k}" class="f-section{" principle" if k == "philosophy" else ""}"><h2>{labels[k]}</h2>\n{parts[k]}\n</section>\n'
+        for k in SECTIONS)
+
+
+for _l in ALL_LANGS:
+    PAGES["foundation"]["body"][_l] = foundation_sections(_l)
