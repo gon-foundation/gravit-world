@@ -658,3 +658,16 @@ footer .footer-links { transform: none; }
 .family a { color: var(--muted); text-decoration: none; }
 .family a:hover, .family a[aria-current] { color: #fff; }
 .family-label { color: #4fc3f7; }
+
+/* Documentation tiles under the Verification paragraph (2 Dec 2026): readable size, lift on hover */
+.doc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0 22px; }
+.doc-tile { border: 1px solid var(--card-border); border-radius: 14px; padding: 18px 20px; background: rgba(2, 12, 30, 0.6);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.doc-tile:hover, .doc-tile:focus-within, .doc-tile:focus-visible { transform: translateY(-4px); border-color: rgba(140, 210, 255, 0.5);
+  box-shadow: 0 0 28px rgba(0, 150, 255, 0.25); outline: none; }
+.doc-tile-name { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.doc-tile p { font-size: 16px; line-height: 1.6; color: var(--text); margin: 0 0 12px; }
+.doc-tile a { font-size: 15px; font-weight: 600; }
+html[data-theme="light"] .doc-tile { background: rgba(255, 255, 255, 0.9); }
+html[data-theme="light"] .doc-tile-name { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .doc-tile { transition: none; } .doc-tile:hover { transform: none; } }
