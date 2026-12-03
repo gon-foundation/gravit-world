@@ -80,7 +80,7 @@ def family(lang, top=False):
     return f'<div class="family" aria-label="{t[0]}"><span class="family-label">{t[0]}</span>{items}</div>'
 
 
-def footer(root, lang):
+def footer(root, lang, slug=None):
     info = lang in C.INFO_LANGS
     links = " ".join(f'<a href="{href(root, lang, s)}">{C.LABELS[s][lang]}</a>' for s in (C.INFO_FOOTER if info else C.FOOTER_NAV))
     binding = ""
@@ -91,6 +91,9 @@ def footer(root, lang):
     social = (TPL / "socials.html").read_text(encoding="utf-8")
     return f"""  <footer>
     {family(lang)}
+    <nav class="footer-links footer-site" aria-label="Main"><ul>
+{nav(root, lang, slug)}
+    </ul></nav>
     <nav class="footer-links" aria-label="Legal">{links}</nav>{binding}
     <p class="footer-copy">{C.COMMON["copyright"][lang]}</p>
     {social}
@@ -178,14 +181,11 @@ def shell(root, lang, slug, title, description, main, draft):
     </a>
     <div class="header-right">
       {family(lang, top=True)}
-      <nav aria-label="Main"><ul>
-{nav(root, lang, slug)}
-      </ul></nav>
       <div class="lang-switch">{lang_switch(root, lang, slug)}</div>
     </div>
   </header>
 {main}
-{footer(root, lang)}
+{footer(root, lang, slug)}
 </div>
 </body>
 </html>
