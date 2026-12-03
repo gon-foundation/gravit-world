@@ -69,12 +69,14 @@ FAMILY = {  # same strip as on gravit.space and gravitverifier.space; this site 
 }
 
 
-def family(lang):
+def family(lang, top=False):
     t = FAMILY.get(lang, FAMILY["en"])
     links = [("https://gon.foundation", t[1], True), ("https://gravit.space", t[2], False),
              ("https://gravitverifier.space", t[3], False), ("https://gravitpath.world", t[6], False), ("https://github.com/gon-foundation", t[4], False),
              ("https://datatracker.ietf.org/doc/draft-gravit-gevp/", t[5], False)]
     items = "".join(f'<a href="{u}"{" aria-current=\"true\"" if cur else ""}>{n}</a>' for u, n, cur in links)
+    if top:  # 3 Dec 2026: the header repeats the family strip, without the "Gravit family" label
+        return f'<nav class="family family-top" aria-label="{t[0]}">{items}</nav>'
     return f'<div class="family" aria-label="{t[0]}"><span class="family-label">{t[0]}</span>{items}</div>'
 
 
@@ -175,6 +177,7 @@ def shell(root, lang, slug, title, description, main, draft):
       <img class="astra" src="{root}/assets/img/logo-gon-162.webp" srcset="{root}/assets/img/logo-gon-162.webp 1x, {root}/assets/img/logo-gon-324.webp 2x, {root}/assets/img/logo-gon-486.webp 3x" width="132" height="198" alt="Gravit Open Network" decoding="async" fetchpriority="high" />
     </a>
     <div class="header-right">
+      {family(lang, top=True)}
       <nav aria-label="Main"><ul>
 {nav(root, lang, slug)}
       </ul></nav>
