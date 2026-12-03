@@ -710,3 +710,12 @@ html[data-theme="light"] .section-menu a { background: rgba(255, 255, 255, 0.9);
 .f-section > h2 { margin-top: 0; }
 .f-section h3 { margin: 26px 0 10px; }
 @media (prefers-reduced-motion: reduce) { .section-menu a { transition: none; } .section-menu a:hover { transform: none; } }
+
+/* header: family strip above the site menu (3 Dec 2026), same type as the menu, no transform */
+header .family-top { transform: none; margin: 0; justify-content: flex-end; gap: 8px clamp(12px, 1.3vw, 24px); }
+header .family-top a { font-size: var(--fs-label); letter-spacing: var(--track-caps); font-weight: 600; color: rgba(200, 225, 255, 0.55); }
+header .family-top a:hover, header .family-top a[aria-current] { color: #fff; }
+header .family-top { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 640px) { .header-right { max-width: 100%; min-width: 0; }
+  header .family-top { justify-content: flex-start; gap: 0 14px; }
+  header .family-top a { padding: 8px 6px; } }
