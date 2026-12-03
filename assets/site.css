@@ -719,3 +719,8 @@ header .family-top { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 640px) { .header-right { max-width: 100%; min-width: 0; }
   header .family-top { justify-content: flex-start; gap: 0 14px; }
   header .family-top a { padding: 8px 6px; } }
+
+/* 3 Dec 2026: the header keeps one line (the family); the site menu moves to the footer */
+footer .footer-site ul { flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; padding: 0; }
+footer .footer-site a { font-size: 11px; padding: 0; }
+footer .footer-site a[aria-current="page"] { color: #fff; }
