@@ -740,3 +740,6 @@ footer .footer-site a[aria-current="page"] { color: #fff; }
 html[data-theme="light"] .l1 a { background: rgba(255, 255, 255, .9); }
 html[data-theme="light"] .l1 .t { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .l1 a { transition: none; } .l1 a:hover { transform: none; } }
+/* 5 Dec 2026: home page, the six Foundation tiles under the three cards */
+.l1-wrap { position: relative; z-index: 1; width: 100%; max-width: calc(1200px + 64px); margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
+@media (max-width: 900px) { .l1-wrap { padding: 0 16px; } }
