@@ -176,7 +176,7 @@ def shell(root, lang, slug, title, description, main, draft):
 <div class="page">
   {banner}
   <header>
-    <a class="logo" href="{href(root, lang, None)}" aria-label="Gravit Open Network Foundation">
+    <a class="logo" href="https://gravitopennetwork.org/" aria-label="Gravit Open Network">
       <img class="astra" src="{root}/assets/img/logo-gon-162.webp" srcset="{root}/assets/img/logo-gon-162.webp 1x, {root}/assets/img/logo-gon-324.webp 2x, {root}/assets/img/logo-gon-486.webp 3x" width="132" height="198" alt="Gravit Open Network" decoding="async" fetchpriority="high" />
     </a>
     <div class="header-right">
