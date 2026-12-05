@@ -1226,8 +1226,11 @@ def foundation_sections(l):
         "philosophy": (f'<p class="principle-truth">{truth}</p>\n<blockquote>{quote}</blockquote>\n<p>{method}</p>\n'
                        f'<p class="principle-truth">{verify}</p>\n<p class="note">{amodei}</p>\n<p>{purpose}</p>'),
     }
-    menu = '<nav class="section-menu" aria-label="Foundation"><ul>' + "".join(
-        f'<li><a href="#{k}">{labels[k]}</a></li>' for k in SECTIONS) + "</ul></nav>\n"
+    from . import foundation_tiles as _FT  # 5 Dec 2026 (Alex): six glowing tiles; each section opens on click
+    _ft = _FT.T[l]
+    menu = '<div class="l1" role="navigation" aria-label="Foundation">' + "".join(
+        f'<a href="#{k}"><div class="ic"></div><div class="t">{labels[k]}</div><div class="d">{_ft[i]}</div>'
+        f'<div class="m">{_ft[6]} →</div></a>' for i, k in enumerate(SECTIONS)) + "</div>\n"
     return menu + "".join(
         f'<section id="{k}" class="f-section{" principle" if k == "philosophy" else ""}"><h2>{labels[k]}</h2>\n{parts[k]}\n</section>\n'
         for k in SECTIONS)
