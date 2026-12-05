@@ -208,6 +208,12 @@ def home(root, lang, draft):
         </div>
       </a>""")
     main = '  <main>\n    <div class="portal-row equal">\n' + "\n".join(cards) + "\n    </div>\n  </main>"
+    # 5 Dec 2026 (Alex): the six Foundation tiles also under the three cards on the home page
+    from content import foundation_tiles as FT
+    ft, labels = FT.T[lang], dict(zip(C.SECTIONS, C.SECTION_LABELS[lang]))
+    main += ('\n  <div class="l1-wrap"><div class="l1">' + "".join(
+        f'<a href="{href(root, lang, "foundation")}#{k}"><div class="ic"></div><div class="t">{labels[k]}</div>'
+        f'<div class="d">{ft[i]}</div><div class="m">{ft[6]} →</div></a>' for i, k in enumerate(C.SECTIONS)) + "</div></div>")
     return shell(root, lang, None, "Gravit Open Network Foundation", C.HOME["intro"][lang], main, draft)
 
 
