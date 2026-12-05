@@ -1188,7 +1188,8 @@ def foundation_sections(l):
         v_title, v_lead, v_body = pr["title"], pr["lead"], pr["body"]
         phil = (pr["truth"], pr["quote"], pr["method"], pr["verify"], pr["amodei"], pr["purpose"])
         net_title, net_p1, net_p2, mainnet = net
-        news = (f'<p>{mainnet} {MAINNET_LINK}.</p>\n{{latest}}\n'
+        # 5 Dec 2026 (Alex): only Foundation news here; the mainnet line is technical news (gravitopennetwork.org)
+        news = ('{latest}\n'
                 f'<p><a href="/{"de" if l == "en" else l}/news/">{ALL_NEWS[l]} →</a></p>')
     else:
         t = INFO[l]
@@ -1200,7 +1201,13 @@ def foundation_sections(l):
         v_title, v_lead, v_body = t["p_title"], t["p_lead"], f(t["p_body"])
         phil = (t["p_truth"], t["p_quote"], t["p_method"], t["p_verify"], f(t["p_amodei"]) + " " + AMODEI_QUOTE, t["p_purpose"])
         net_title, net_p1, net_p2 = t["net_title"], t["net_p1"], t["net_p2"]
-        news = f'<p>{t["net_mainnet"]} {MAINNET_LINK}.</p>'
+        from . import foundation_news_i18n as _FN  # 5 Dec 2026 (Alex): Foundation news, translated
+        _dated = {e[0]: e for e in NEWS}
+        _order = ["2026-11-27", "2026-11-09", "2026-10-19", "2026-10-13"]
+        news = '<ul class="entries">' + "".join(
+            f'<li><div class="date">{d}</div><div class="title">{ti}</div><div>{tx}</div>'
+            + (f'<div class="links">{_dated[d][3]}</div>' if d in _dated and len(_dated[d]) > 3 else "") + "</li>"
+            for d, (ti, tx) in zip(_order, _FN.T[l])) + "</ul>"
         about_h = (f'<p>{t["about_text"]}</p>\n<dl class="facts">\n'
                    f'  <dt>{t["f_form"]}</dt><dd>{t["f_form_v"]}</dd>\n  <dt>{t["f_seat"]}</dt><dd>{t["f_seat_v"]}</dd>\n'
                    f'  <dt>{t["f_founded"]}</dt><dd>{t["f_founded_v"]}</dd>\n'
