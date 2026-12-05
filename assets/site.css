@@ -724,3 +724,19 @@ header .family-top { flex-wrap: wrap; max-width: 100%; }
 footer .footer-site ul { flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; padding: 0; }
 footer .footer-site a { font-size: 11px; padding: 0; }
 footer .footer-site a[aria-current="page"] { color: #fff; }
+
+/* 5 Dec 2026: Foundation page, first layer = six glowing tiles; each section opens when its tile is clicked */
+.l1 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 30px; }
+@media (max-width: 900px) { .l1 { grid-template-columns: 1fr; } }
+.l1 a { display: block; text-decoration: none; border: 1px solid var(--card-border); border-radius: 16px; padding: 24px 24px 20px;
+  background: rgba(2, 12, 30, 0.62); color: var(--text); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.l1 a:hover, .l1 a:focus-visible { transform: translateY(-4px); border-color: rgba(140, 210, 255, .5); box-shadow: 0 0 28px rgba(0, 150, 255, .25); outline: none; }
+.l1 .t { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.l1 .d { font-size: 15px; line-height: 1.55; color: rgba(200, 225, 255, .72); }
+.l1 .m { margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #4fc3f7; }
+.l1 .ic { width: 34px; height: 34px; border-radius: 50%; margin-bottom: 14px;
+  background: radial-gradient(circle at 50% 45%, #9fdcff 0, #1d6fe0 45%, rgba(10, 40, 90, .2) 75%); box-shadow: 0 0 18px rgba(0, 150, 255, .45); }
+.f-section:not(:target) { display: none; }
+html[data-theme="light"] .l1 a { background: rgba(255, 255, 255, .9); }
+html[data-theme="light"] .l1 .t { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .l1 a { transition: none; } .l1 a:hover { transform: none; } }
