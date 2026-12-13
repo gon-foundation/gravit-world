@@ -313,7 +313,7 @@ becomes a verifiable state. The <strong>Gravit Quantum</strong> layer enables hi
 integrated computational models.</p>
 <p>Truth is not declared but continuously validated. Gravit is designed with a people-first constraint: every decision
 and knowledge state can be traced and verified. The Gravit Open Network is currently in testnet, with mainnet planned
-for Q4 2026. <em>(Update 27 November 2026: the mainnet date is now 12 December 2026.)</em></p>"""
+for Q4 2026. <em>(Update 27 November 2026: the mainnet date is now 12 December 2026.)</em> <em>(Update 13 December 2026: the root key procedure started on 12 December; the ceremony and mainnet are now on 15 December 2026.)</em></p>"""
 
 OVERVIEW = {
     "en": OVERVIEW_EN,
@@ -331,7 +331,7 @@ müssen widersprüchlichen Bedingungen standhalten. Nur Wissen, das unter Druck 
 Zustand. <strong>Gravit Quantum</strong> ermöglicht hochdimensionales Schliessen durch integrierte Rechenmodelle.</p>
 <p>Wahrheit wird nicht erklärt, sondern fortlaufend überprüft. Gravit folgt dem Grundsatz «der Mensch zuerst»: Jede
 Entscheidung und jeder Wissenszustand ist nachvollziehbar und überprüfbar. Das Gravit Open Network befindet sich im
-Testnetz; das Hauptnetz ist für das vierte Quartal 2026 geplant. <em>(Stand 27. November 2026: Das Hauptnetz ist jetzt für den 12. Dezember 2026 geplant.)</em></p>""",
+Testnetz; das Hauptnetz ist für das vierte Quartal 2026 geplant. <em>(Stand 27. November 2026: Das Hauptnetz ist jetzt für den 12. Dezember 2026 geplant.)</em> <em>(Stand 13. Dezember 2026: Das Verfahren für die Root-Schlüssel hat am 12. Dezember begonnen; Zeremonie und Hauptnetz jetzt am 15. Dezember 2026.)</em></p>""",
     "fr": """
 <p>Gravit Open Network est un système distribué conçu pour établir une confiance vérifiable et une clarté sémantique là
 où l'intelligence artificielle opère de manière autonome et à grande échelle.</p>
@@ -346,7 +346,7 @@ chacun doit résister à des conditions adverses. Seule une connaissance qui res
 vérifiable. <strong>Gravit Quantum</strong> permet un raisonnement de haute dimension par des modèles de calcul intégrés.</p>
 <p>La vérité n'est pas déclarée, elle est validée en continu. Gravit place l'humain au premier plan : chaque décision et
 chaque état de connaissance sont traçables et vérifiables. Le Gravit Open Network est actuellement en testnet ; le
-mainnet est prévu pour le quatrième trimestre 2026. <em>(Mise à jour du 27 novembre 2026 : le mainnet est désormais prévu pour le 12 décembre 2026.)</em></p>""",
+mainnet est prévu pour le quatrième trimestre 2026. <em>(Mise à jour du 27 novembre 2026 : le mainnet est désormais prévu pour le 12 décembre 2026.)</em> <em>(Mise à jour du 13 décembre 2026 : la procédure des clés racines a commencé le 12 décembre ; cérémonie et mainnet désormais le 15 décembre 2026.)</em></p>""",
     "it": """
 <p>Gravit Open Network è un sistema distribuito pensato per creare fiducia verificabile e chiarezza semantica dove
 l'intelligenza artificiale opera in modo autonomo e su larga scala.</p>
@@ -361,7 +361,7 @@ ognuno deve resistere a condizioni avverse. Solo la conoscenza che rimane stabil
 verificabile. <strong>Gravit Quantum</strong> consente un ragionamento ad alta dimensionalità tramite modelli di calcolo integrati.</p>
 <p>La verità non viene dichiarata, ma convalidata continuamente. Gravit mette al primo posto le persone: ogni decisione e
 ogni stato di conoscenza sono tracciabili e verificabili. Il Gravit Open Network è attualmente in testnet; la mainnet è
-prevista per il quarto trimestre 2026. <em>(Aggiornamento del 27 novembre 2026: la mainnet è ora prevista per il 12 dicembre 2026.)</em></p>""",
+prevista per il quarto trimestre 2026. <em>(Aggiornamento del 27 novembre 2026: la mainnet è ora prevista per il 12 dicembre 2026.)</em> <em>(Aggiornamento del 13 dicembre 2026: la procedura delle chiavi radice è iniziata il 12 dicembre; cerimonia e mainnet ora il 15 dicembre 2026.)</em></p>""",
 }
 
 PROJECT_LIST = {
@@ -966,6 +966,15 @@ NEWS.insert(0, ("2026-11-27",
      "it": "Il sito della Fondazione è ora gon.foundation. La rete tecnica, con mainnet, documentazione, SDK, blog tecnico e notizie tecniche, è su gravitopennetwork.org. I vecchi indirizzi reindirizzano.",
      "en": "The Foundation's website is now gon.foundation. The technical network, with mainnet, documentation, SDKs, a technical blog and technical news, is on gravitopennetwork.org. Old addresses redirect."},
     '<a href="https://gravitopennetwork.org/">gravitopennetwork.org</a> · <a href="https://gravitopennetwork.org/news/">Technical news</a>'))
+# ── 13 Dec 2026: mainnet date and public pilot (Alex: «да») ──
+NEWS.insert(0, ("2026-12-13",
+    {"de": "Mainnet am 15. Dezember, öffentlicher Pilot ab heute", "fr": "Mainnet le 15 décembre, pilote public dès aujourd'hui",
+     "it": "Mainnet il 15 dicembre, pilota pubblico da oggi", "en": "Mainnet on 15 December, public pilot open now"},
+    {"de": "Das Verfahren für die Root-Schlüssel hat am 12. Dezember begonnen. Ab heute kann jeder jedes veröffentlichte Ergebnis des Gravit Verifiers mit einem Befehl reproduzieren, mit Testschlüsseln. Die Zeremonie mit fünf Schlüsselhaltern, 3 von 5 erforderlich, folgt am 15. Dezember; das Mainnet startet, wenn sie abgeschlossen ist.",
+     "fr": "La procédure des clés racines a commencé le 12 décembre. Dès aujourd'hui, chacun peut reproduire chaque résultat publié du Gravit Verifier en une commande, sur clés de test. La cérémonie avec cinq détenteurs de clés, 3 sur 5 requis, suit le 15 décembre ; le mainnet démarre lorsqu'elle est terminée.",
+     "it": "La procedura delle chiavi radice è iniziata il 12 dicembre. Da oggi chiunque può riprodurre ogni risultato pubblicato del Gravit Verifier con un solo comando, su chiavi di test. La cerimonia con cinque custodi delle chiavi, 3 su 5 necessari, segue il 15 dicembre; la mainnet parte quando è completata.",
+     "en": "The root key procedure started on 12 December. Since today, anyone can reproduce every published result of the Gravit Verifier in one command, on test keys. The ceremony with five key holders, 3 of 5 required, follows on 15 December; mainnet starts when it is complete."},
+    '<a href="https://github.com/gon-foundation/gravit-eval-pack/releases/tag/pilot-2026-12-13">Pilot (test keys)</a> · <a href="https://gravitopennetwork.org/mainnet/">Mainnet</a>'))
 TECH_NEWS_NOTE = {"de": "Technische Meldungen (Releases, Standards, Prüfläufe):", "fr": "Actualités techniques (versions, standards, essais) :",
                   "it": "Notizie tecniche (release, standard, esecuzioni):", "en": "Technical news (releases, standards, runs):"}
 PAGES["news"]["body"] = {l: "{news}" + f'\n<p class="note">{TECH_NEWS_NOTE[l]} <a href="https://gravitopennetwork.org/news/">gravitopennetwork.org/news</a></p>' for l in LANGS}
@@ -1032,7 +1041,7 @@ NETWORK_TEXT = {
            "Verification is a system primitive, and truth is treated as a continuously maintained state rather than a declared "
            "outcome. Independent validators operate as epistemic agents within a multi-agent verification system that transforms "
            "probabilistic outputs into stable epistemic states.",
-           "Mainnet: 12 December 2026, see"),
+           "Mainnet: 15 December 2026 (procedure started on 12 December), see"),
     "de": ("Über das Netzwerk",
            "Gravit Open Network ist eine verteilte Infrastruktur für epistemische Ausführung und überprüfbares Wissen. "
            "Es führt Epistemic Execution Systems (EES) als Standard ein, der Ursprung, Begründung und Bedingungen jedes "
@@ -1040,7 +1049,7 @@ NETWORK_TEXT = {
            "Verifikation ist ein Grundbaustein des Systems, und Wahrheit gilt als fortlaufend gepflegter Zustand statt als erklärtes "
            "Ergebnis. Unabhängige Validatoren wirken als epistemische Agenten in einem Multi-Agenten-Verifikationssystem, das "
            "wahrscheinlichkeitsbasierte Ergebnisse in stabile epistemische Zustände überführt.",
-           "Mainnet: 12. Dezember 2026, siehe"),
+           "Mainnet: 15. Dezember 2026 (Verfahren begonnen am 12. Dezember), siehe"),
     "fr": ("À propos du réseau",
            "Gravit Open Network est une infrastructure distribuée pour l’exécution épistémique et la connaissance vérifiable. "
            "Il introduit les Epistemic Execution Systems (EES), un standard qui préserve l’origine, le raisonnement et les conditions "
@@ -1048,7 +1057,7 @@ NETWORK_TEXT = {
            "La vérification est une brique de base du système, et la vérité est traitée comme un état entretenu en permanence plutôt "
            "que comme un résultat proclamé. Des validateurs indépendants agissent comme agents épistémiques dans un système de "
            "vérification multi-agents qui transforme des résultats probabilistes en états épistémiques stables.",
-           "Mainnet : 12 décembre 2026, voir"),
+           "Mainnet : 15 décembre 2026 (procédure lancée le 12 décembre), voir"),
     "it": ("Sulla rete",
            "Gravit Open Network è un’infrastruttura distribuita per l’esecuzione epistemica e la conoscenza verificabile. "
            "Introduce gli Epistemic Execution Systems (EES), uno standard che conserva origine, ragionamento e condizioni di ogni "
@@ -1056,7 +1065,7 @@ NETWORK_TEXT = {
            "La verifica è un elemento fondamentale del sistema, e la verità è trattata come uno stato mantenuto continuamente invece "
            "che come un risultato dichiarato. Validatori indipendenti operano come agenti epistemici in un sistema di verifica "
            "multi-agente che trasforma risultati probabilistici in stati epistemici stabili.",
-           "Mainnet: 12 dicembre 2026, vedi"),
+           "Mainnet: 15 dicembre 2026 (procedura avviata il 12 dicembre), vedi"),
 }
 _network = {l: (f'<h2>{NETWORK_TEXT[l][0]}</h2>\n<p>{NETWORK_TEXT[l][1]}</p>\n<p>{NETWORK_TEXT[l][2]}</p>\n'
                 f'<p>{NETWORK_TEXT[l][3]} <a href="https://gravitopennetwork.org/mainnet/">gravitopennetwork.org/mainnet</a>.</p>\n')
