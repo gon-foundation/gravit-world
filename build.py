@@ -192,6 +192,14 @@ def shell(root, lang, slug, title, description, main, draft):
 """
 
 
+def _check_us_tile(lang, read):
+    """18 Dec 2026 (Alex): full-width tile that leads to the Check us page."""
+    from content import check_us_tile as CU
+    t, d = CU.T[lang]
+    return (f'<a class="wide" href="{CU.url(lang)}"><div class="ic"></div><div class="t">{html.escape(t)}</div>'
+            f'<div class="d">{html.escape(d)}</div><div class="m">{read} →</div></a>')
+
+
 def home(root, lang, draft):
     """Logo, menu, the three parts of the Gravit triad, footer (Alex, 27 Nov 2026).
     The Foundation's introduction and principle are on the Foundation page."""
@@ -213,7 +221,8 @@ def home(root, lang, draft):
     ft, labels = FT.T[lang], dict(zip(C.SECTIONS, C.SECTION_LABELS[lang]))
     main += ('\n  <div class="l1-wrap"><div class="l1">' + "".join(
         f'<a href="{href(root, lang, "foundation")}#{k}"><div class="ic"></div><div class="t">{labels[k]}</div>'
-        f'<div class="d">{ft[i]}</div><div class="m">{ft[6]} →</div></a>' for i, k in enumerate(C.SECTIONS)) + "</div></div>")
+        f'<div class="d">{ft[i]}</div><div class="m">{ft[6]} →</div></a>' for i, k in enumerate(C.SECTIONS))
+             + _check_us_tile(lang, ft[6]) + "</div></div>")
     return shell(root, lang, None, "Gravit Open Network Foundation", C.HOME["intro"][lang], main, draft)
 
 
